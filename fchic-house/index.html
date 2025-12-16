@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F Chic House</title>
+
+  <!-- FAVICON -->
+  <link rel="icon" href="img/favicon.png" type="image/png">
+
+  <!-- FUENTE BONITA (POPPINS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ESTILOS PRINCIPALES -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="#">
+        <img src="img/logo.png" class="brand-logo" alt="Logo F Chic House">
+        <div class="brand-text">
+          <strong>Chic House</strong>
+          <small>Decoración & Organización</small>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#productos">Productos</a>
+        <a href="#ideas">Ideas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input type="text" placeholder="Buscar productos..." id="searchInput">
+        </div>
+
+        <div class="cart-icon">
+          🛒 <span id="cartCount">0</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="container">
+
+   <!-- HERO -->
+<section class="hero">
+
+  <div class="hero-left">
+
+    <span class="hero-badge">💖 Nuevo catálogo 2025</span>
+
+    <p class="hero-subtitle">TU HOGAR, TU ESTILO ✨</p>
+
+    <h1>Convierte tu casa en tu lugar favorito</h1>
+
+    <p class="hero-impact">
+      Productos chic para un hogar hermoso sin gastar de más.
+    </p>
+
+    <p class="hero-desc">
+      Decora, organiza e inspira cada rincón con piezas pensadas para hacer tu día a día
+      más bonito, práctico y acogedor. Encuentra decoración, cocina, limpieza y organización
+      en un solo lugar.
+    </p>
+
+    <div class="hero-benefits">
+      <span>🚚 Envíos a todo Arequipa</span>
+      <span>🛍️ Productos exclusivos</span>
+      <span>⭐ Clientes felices</span>
+      <span>💳 Pagos seguros</span>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn-primary">✨ Explorar catálogo</button>
+      <button class="btn-outline">Ver ofertas del día</button>
+    </div>
+
+  </div>
+
+  <!-- 🔄 CARRUSEL DE IMÁGENES -->
+  <div class="hero-card">
+    <div class="hero-slider">
+      <img src="img/hero.PNG" class="hero-slide active" alt="Decoración elegante 1">
+      <img src="img/hero2.jpg" class="hero-slide" alt="Decoración elegante 2">
+      <img src="img/hero3.jpg" class="hero-slide" alt="Decoración elegante 3">
+    </div>
+  </div>
+
+</section>
+
+
+
+    <!-- LAYOUT GENERAL -->
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="card">
+          <h3>Categorías</h3>
+
+          <ul class="categories">
+            <li><button class="cat" data-cat="all" type="button">✨ Todos</button></li>
+            <li><button class="cat" data-cat="hogar" type="button">🏠 Hogar</button></li>
+            <li><button class="cat" data-cat="cocina" type="button">🍽️ Cocina</button></li>
+            <li><button class="cat" data-cat="organizacion" type="button">🧺 Organización</button></li>
+            <li><button class="cat" data-cat="decoracion" type="button">🕯️ Decoración</button></li>
+          </ul>
+        </div>
+
+        <!-- BANNER PROMOCIONAL EN SIDEBAR -->
+        <div class="card promo-card">
+          <img src="img/envios.jpg" class="shipping-img" alt="Envíos a todo Arequipa">
+          <p>Envíos a todo Arequipa desde S/ 9.90</p>
+        </div>
+      </aside>
+
+      <!-- PRODUCTOS -->
+      <main class="content">
+        <div class="card">
+          <h3 id="productos">Productos</h3>
+
+          <div class="tools">
+            <span id="resultCount">0 productos</span>
+
+            <select id="sortSelect">
+              <option value="default">Ordenar por...</option>
+              <option value="price_asc">Precio menor a mayor</option>
+              <option value="price_desc">Precio mayor a menor</option>
+              <option value="rating_desc">Mejor valorados</option>
+            </select>
+          </div>
+
+          <!-- GRID -->
+          <div id="productGrid" class="grid"></div>
+        </div>
+      </main>
+
+      <!-- CARRITO -->
+      <aside class="aside-cart">
+        <div class="card">
+
+          <h3>Carrito</h3>
+
+          <div id="cartList" class="cart-list">
+            <div class="cart-empty">
+              <img src="img/cart-empty.svg" alt="Carrito vacío" class="cart-empty-img">
+              <p class="muted">Tu carrito está vacío. Agrega tu primer producto ✨</p>
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <strong>Total:</strong>
+            <span id="cartTotal">S/ 0.00</span>
+          </div>
+
+          <button id="emptyCartBtn" class="btn-outline" type="button" style="width:100%;margin-top:10px;">
+            Vaciar carrito
+          </button>
+
+          <button id="buyBtn" class="btn-primary" type="button" style="width:100%;margin-top:10px;">
+            Comprar
+          </button>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- IDEAS -->
+    <section class="ideas-section">
+      <h3 id="ideas">Ideas para tu hogar</h3>
+
+      <div class="ideas-grid">
+        <figure class="idea-card">
+          <img src="img/organizadores para cocina.jpg" class="idea-img" alt="Organizadores para cocina">
+          <figcaption>Organiza tu cocina con canastas y frascos.</figcaption>
+        </figure>
+
+        <figure class="idea-card">
+          <img src="img/decoracion de sala.jpg" class="idea-img" alt="Decoración de sala">
+          <figcaption>Cojines y mantas para una sala acogedora.</figcaption>
+        </figure>
+
+        <figure class="idea-card">
+          <img src="img/espacios pequeños.jpg" class="idea-img" alt="Espacios pequeños">
+          <figcaption>Soluciones para aprovechar espacios pequeños.</figcaption>
+        </figure>
+
+        <figure class="idea-card">
+          <img src="img/portada.PNG" class="idea-img" alt="Decoración minimalista">
+          <figcaption>Decoración minimalista, limpia y elegante.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="card contact-card">
+  <div class="contact-info">
+    <h3>Contáctanos</h3>
+    <p class="contact-text">
+      ¿Tienes dudas, quieres una recomendación o un pedido especial?
+      Escríbenos y te respondemos con todo el cariño ✨
+    </p>
+
+    <ul class="contact-details">
+      <li>📍 Arequipa, Perú</li>
+      <li>📧 hola@fchichouse.com</li>
+      <li>📱 WhatsApp: 907 732 032</li>
+    </ul>
+  </div>
+
+  <form class="contact-form">
+    <div class="form-row">
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" placeholder="Tu nombre">
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Tu email">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" rows="4" placeholder="Cuéntanos qué necesitas..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-primary" type="submit">Enviar mensaje</button>
+    </div>
+  </form>
+</section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2025 F Chic House · Hecho con 💛 en Arequipa</span>
+      <div class="footer-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT PRINCIPAL -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
